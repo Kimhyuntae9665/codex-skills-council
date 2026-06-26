@@ -1,0 +1,4 @@
+interface:
+  display_name: "Council"
+  short_description: "Subagent council for better decisions"
+  default_prompt: "Use $council to have five advisors debate my decision and give a practical recommendation."
