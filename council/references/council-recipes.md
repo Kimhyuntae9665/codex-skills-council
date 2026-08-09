@@ -2,6 +2,8 @@
 
 Use the matching recipe to shape the council output. Keep advisor comments short and synthesize into one practical answer.
 
+Every recipe inherits the runtime contract in `../SKILL.md`: five independent GPT-5.6 Luna advisors at max reasoning and fast service must pass the five-of-five completion gate before GPT-5.6 Sol at max reasoning performs verification and synthesis. A recipe changes content emphasis only; it never weakens, replaces, or simulates that runtime contract.
+
 ## 1. General Council
 
 Use for open-ended advice, strategy, planning, or recommendations.

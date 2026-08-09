@@ -1,75 +1,133 @@
 ---
 name: council
-description: Run a five-advisor Codex Council before answering. Use when the user asks for a council, panel, debate, advisor meeting, subagent discussion, option selection, difficult decision, social post improvement, 7-day action plan, AI tool comparison, content calendar, business idea validation, messy-note organization, beginner learning plan, or any high-stakes recommendation that benefits from multiple perspectives. Supports subagent-based councils when multi-agent tools are available and asks advisors to disclose which skills/tools they used.
+description: Run a model-pinned five-advisor Codex Council using five independent GPT-5.6 Luna subagents at max reasoning and fast service, followed by GPT-5.6 Sol at max reasoning for evidence-aware synthesis. Use for councils, panels, debates, option selection, difficult decisions, plans, comparisons, content review, business validation, messy-note organization, learning plans, or other recommendations that benefit from distinct perspectives and explicit disagreement.
 ---
 
 # Council
 
-Use this skill to produce a practical answer only after a structured five-advisor review. The council is a decision process, not theater: keep advisor comments short, surface real disagreement, then synthesize one clear recommendation.
+Produce a practical answer only after a strict five-advisor review. The council is a decision process, not theater: gather independent briefs, verify the completion gate, then let Sol resolve disagreement and synthesize one recommendation.
 
-## Core Workflow
+## Runtime Contract
 
-1. Classify the request.
-   - Use `references/council-recipes.md` when the request matches one of the reusable prompt types.
-   - For time-sensitive, financial, legal, medical, technical, or product recommendations, verify current facts with relevant tools or sources before the final answer.
+For every explicit `$council` invocation:
 
-2. Assemble five advisors.
-   - Strategist: long-term direction, strategic fit, opportunity cost.
-   - Skeptic: risks, weak assumptions, blind spots, downside cases.
-   - Creative: alternative frames, unconventional options, sharper messaging.
-   - Operator: executable steps, sequencing, resources, constraints.
-   - Audience Advocate: customer/user/reader/investor needs, trust, clarity.
+1. Freeze one task packet containing the user request, goal, constraints, known evidence, as-of date when relevant, and authorization boundaries.
+2. Dispatch exactly five fresh advisor threads. Use the `luna_worker` agent type when available, or an equivalent explicitly pinned profile with:
+   - model: `gpt-5.6-luna`
+   - reasoning effort: `max`
+   - service tier: `fast`
+3. Give every advisor the same frozen task packet plus only its role-specific emphasis. Do not fork the full conversation, reveal another advisor's output, or let advisors debate each other.
+4. Wait for all five terminal results. If the runtime cannot run five advisors concurrently, run them in waves without changing their prompts or sharing earlier results.
+5. Retry one failed advisor once with the same role and runtime profile. If any unique role still lacks a valid terminal result, report `Failed Council`; do not silently simulate, substitute another model, or present a partial run as a full council.
+6. After the five-of-five completion gate passes, synthesize with `gpt-5.6-sol` at `max` reasoning. Use the parent when it is already pinned to that profile; otherwise spawn a dedicated Sol synthesizer when the runtime supports explicit model selection.
+7. If Luna/max/fast or Sol/max is unavailable, state the missing capability and stop the full Council workflow instead of weakening the contract silently.
 
-3. Use subagents when available and appropriate.
-   - If the user explicitly asks for subagents, delegation, or agent-to-agent council, spawn separate subagents for independent advisor briefs.
-   - Give each subagent a self-contained role prompt, the user request, constraints, and instructions to use relevant skills/tools where useful.
-   - Ask each subagent to report: `role`, `recommendation`, `key reasons`, `risks`, `skills/tools used`, and `data limits`.
-   - Do not duplicate the same work across all subagents. Assign different emphasis when research is needed.
-   - If subagents are unavailable, run the five roles in one response and state that the council was simulated in-thread.
+Advisor threads inherit the parent's sandbox, approval, network, MCP, and skill access. Do not request broader permissions merely to improve an opinion. Keep advisory work read-only unless the original user request explicitly authorizes a scoped mutation and the parent assigns it.
 
-4. Synthesize.
-   - Identify the strongest points, unresolved disagreements, and facts that would change the answer.
-   - Do not average the advisors mechanically. Choose the answer that best fits the goal and constraints.
-   - Include a compact "skills/tools used" ledger when tools or skills were used.
+## Advisor Roles
 
-5. Answer.
-   - Start with the conclusion.
-   - Then show short advisor notes, disagreements, final recommendation, and next steps.
-   - For financial outputs, state that the result is research support, not personal investment advice, and include invalidation/risk controls.
+- Strategist: test long-term direction, strategic fit, opportunity cost, and second-order effects.
+- Skeptic: falsify assumptions, expose blind spots, and describe downside and failure cases.
+- Creative: find alternative frames, unconventional options, and sharper formulations within the constraints.
+- Operator: turn the goal into executable sequencing, resources, dependencies, validation, and rollback steps.
+- Audience Advocate: represent the customer, user, reader, employee, or investor; test trust, clarity, objections, and usability.
+
+Keep the roles non-overlapping. When research is needed, assign distinct evidence lanes or questions instead of asking all five advisors to perform the same search.
+
+## Advisor Prompt And Result
+
+Give each advisor a self-contained prompt containing:
+
+- its assigned role and unique emphasis;
+- the frozen task packet;
+- relevant source or tool instructions;
+- a prohibition on reading peer outputs or writing shared Council artifacts;
+- the required result schema.
+
+Require every advisor to use the following literal English field labels exactly once. Write the field values in the user's language, but do not translate, rename, merge, or omit the labels:
+
+- `role`
+- `status`
+- `recommendation`
+- `key reasons`
+- `risks`
+- `assumptions`
+- `facts vs inference`
+- `evidence/sources`
+- `confidence`
+- `what would change my mind`
+- `skills/tools used`
+- `data limits`
+
+Use `status: complete` when the brief is usable, even if its conclusion is uncertain. Use `status: limited` when the available data constrains the brief, and explain the limitation. A dispatch error, timeout, malformed result, duplicate role, or wrong runtime profile does not pass the completion gate.
+
+## Completion Gate
+
+Before Sol synthesis, confirm:
+
+- exactly five distinct advisor threads returned terminal results;
+- every required role appears exactly once;
+- every advisor used the Luna/max/fast profile;
+- no advisor received a peer's output before finishing;
+- every result follows the required schema and records data limits;
+- material claims have evidence or are explicitly labeled as inference.
+
+Do not treat repeated use of the same source as independent corroboration. Do not use advisor votes as a truth metric.
+
+## Sol Verification And Synthesis
+
+Give Sol the original task packet and all five completed briefs only after the gate passes. Sol must:
+
+1. identify the strongest evidence and arguments;
+2. surface real disagreement and trace it to assumptions, goals, or evidence;
+3. recheck material conflicts and time-sensitive claims with appropriate tools or primary sources;
+4. distinguish verified facts, inference, and unresolved uncertainty;
+5. choose the recommendation that best fits the goal and constraints rather than averaging opinions;
+6. preserve important minority warnings and state what would invalidate the recommendation.
+
+For financial, legal, medical, safety-critical, technical, or current product decisions, verify current facts before answering. For financial outputs, state that the result is research support rather than personal investment advice and include invalidation and risk controls.
+
+## Recipes
+
+Read `references/council-recipes.md` when the request matches a reusable prompt type. A recipe shapes the content only; it never changes the five-Luna completion gate or the Sol synthesis contract.
 
 ## Output Shape
 
-Use this default structure unless a recipe says otherwise:
+Use this structure unless a recipe requires additional fields:
 
 ```markdown
-**결론**
+**Conclusion**
 [one practical answer]
 
 **Council Notes**
-| Advisor | View | Skills/Tools Used |
-|---|---|---|
+| Advisor | View | Evidence | Confidence | Skills/Tools Used |
+|---|---|---|---|---|
 
 **Disagreement**
-[where advisors differ and why]
+[where advisors differ, why, and which assumptions matter]
+
+**Sol Verification**
+[verified facts, unresolved claims, and material data limits]
 
 **Final Recommendation**
-[ranked or direct answer]
+[ranked or direct answer, including invalidation conditions]
 
 **Next Steps**
 1. [first action]
 2. [second action]
 3. [third action]
+
+**Runtime Ledger**
+[five Luna terminal results, Sol synthesis profile, and any retries or limits]
 ```
 
 ## Quality Rules
 
-- Keep each advisor brief; do not create long fictional dialogue.
+- Start with the conclusion.
+- Keep advisor notes brief; do not create fictional dialogue.
 - Prefer explicit tradeoffs over vague balance.
-- Separate facts from inference.
-- Show uncertainty when data is incomplete.
-- Use Korean when the user writes in Korean, unless they ask otherwise.
-- Never present investment, legal, medical, or safety-critical outcomes as certain.
-
-## References
-
-- `references/council-recipes.md`: reusable council formats for the ten common workflows: general council, option selection, social posts, 7-day plans, AI tool comparison, content calendar, business validation, difficult decision, messy notes, and beginner learning plan.
+- Separate facts from inference and show uncertainty when data is incomplete.
+- Preserve meaningful disagreement instead of forcing consensus.
+- Use the user's language unless asked otherwise.
+- Never describe model output as consciousness or guaranteed truth.
+- Never claim `Full Council` unless the five-of-five gate and Sol synthesis both completed.

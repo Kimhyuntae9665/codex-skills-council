@@ -12,7 +12,7 @@
   <rect width="1200" height="420" fill="url(#bg)"/>
   <rect x="70" y="60" width="1060" height="300" rx="24" fill="#f8fafc" opacity="0.96" filter="url(#shadow)"/>
   <text x="110" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#102033">Codex Skills: Council</text>
-  <text x="110" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#334155">Five advisor perspectives. One practical answer.</text>
+  <text x="110" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#334155">Five Luna advisors. One Sol synthesis.</text>
   <g transform="translate(115 230)">
     <g fill="#ffffff" stroke="#1f2937" stroke-width="2">
       <circle cx="0" cy="0" r="38"/>

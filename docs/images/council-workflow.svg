@@ -1,43 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="Council workflow diagram">
-  <rect width="1200" height="520" fill="#f8fafc"/>
-  <text x="70" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#0f172a">Council Workflow</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-label="Five independent GPT-5.6 Luna advisors complete before GPT-5.6 Sol verifies and synthesizes their results">
+  <defs>
+    <linearGradient id="page" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="690" fill="url(#page)"/>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <g transform="translate(70 130)">
-      <rect width="190" height="110" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="95" y="48" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">1. Classify</text>
-      <text x="95" y="78" font-size="14" text-anchor="middle" fill="#334155">goal, constraints, data</text>
+    <text x="60" y="58" font-size="30" font-weight="700" fill="#0f172a">Council Runtime: 5 Luna Advisors → 1 Sol Synthesis</text>
+    <text x="60" y="88" font-size="16" fill="#475569">Fresh contexts · no peer-output sharing · read-oriented advice · five-of-five completion gate</text>
+
+    <rect x="44" y="112" width="1112" height="292" rx="22" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 7"/>
+    <text x="70" y="144" font-size="15" font-weight="700" fill="#475569">INDEPENDENT ADVISOR BOUNDARY</text>
+
+    <g class="advisor" transform="translate(64 170)">
+      <rect width="200" height="174" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="100" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Strategist</text>
+      <text x="100" y="70" text-anchor="middle" font-size="14" fill="#1e3a8a">Luna · max / fast</text>
+      <text x="100" y="104" text-anchor="middle" font-size="13" fill="#334155">direction · fit</text>
+      <text x="100" y="128" text-anchor="middle" font-size="13" fill="#334155">opportunity cost</text>
     </g>
-    <g transform="translate(310 130)">
-      <rect width="190" height="110" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-      <text x="95" y="48" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">2. Delegate</text>
-      <text x="95" y="78" font-size="14" text-anchor="middle" fill="#334155">five advisor briefs</text>
+    <g class="advisor" transform="translate(282 170)">
+      <rect width="200" height="174" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <text x="100" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Skeptic</text>
+      <text x="100" y="70" text-anchor="middle" font-size="14" fill="#991b1b">Luna · max / fast</text>
+      <text x="100" y="104" text-anchor="middle" font-size="13" fill="#334155">falsify · downside</text>
+      <text x="100" y="128" text-anchor="middle" font-size="13" fill="#334155">blind spots</text>
     </g>
-    <g transform="translate(550 130)">
-      <rect width="190" height="110" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-      <text x="95" y="48" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">3. Verify</text>
-      <text x="95" y="78" font-size="14" text-anchor="middle" fill="#334155">facts, risks, sources</text>
+    <g class="advisor" transform="translate(500 170)">
+      <rect width="200" height="174" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="100" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Creative</text>
+      <text x="100" y="70" text-anchor="middle" font-size="14" fill="#92400e">Luna · max / fast</text>
+      <text x="100" y="104" text-anchor="middle" font-size="13" fill="#334155">alternatives · frames</text>
+      <text x="100" y="128" text-anchor="middle" font-size="13" fill="#334155">unconventional options</text>
     </g>
-    <g transform="translate(790 130)">
-      <rect width="190" height="110" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
-      <text x="95" y="48" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">4. Synthesize</text>
-      <text x="95" y="78" font-size="14" text-anchor="middle" fill="#334155">resolve disagreement</text>
+    <g class="advisor" transform="translate(718 170)">
+      <rect width="200" height="174" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="100" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Operator</text>
+      <text x="100" y="70" text-anchor="middle" font-size="14" fill="#166534">Luna · max / fast</text>
+      <text x="100" y="104" text-anchor="middle" font-size="13" fill="#334155">sequence · resources</text>
+      <text x="100" y="128" text-anchor="middle" font-size="13" fill="#334155">validate · rollback</text>
     </g>
-    <g transform="translate(550 330)">
-      <rect width="260" height="110" rx="14" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
-      <text x="130" y="48" font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">5. Recommend</text>
-      <text x="130" y="78" font-size="14" text-anchor="middle" fill="#334155">answer plus next steps</text>
+    <g class="advisor" transform="translate(936 170)">
+      <rect width="200" height="174" rx="16" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="100" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Audience</text>
+      <text x="100" y="70" text-anchor="middle" font-size="14" fill="#6b21a8">Luna · max / fast</text>
+      <text x="100" y="104" text-anchor="middle" font-size="13" fill="#334155">trust · clarity</text>
+      <text x="100" y="128" text-anchor="middle" font-size="13" fill="#334155">objections · usability</text>
     </g>
-    <g stroke="#334155" stroke-width="4" stroke-linecap="round" fill="none">
-      <path d="M260 185 H310"/>
-      <path d="M500 185 H550"/>
-      <path d="M740 185 H790"/>
-      <path d="M885 240 C885 305 760 330 680 330"/>
+
+    <g stroke="#475569" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <path d="M164 344 C164 410 440 410 500 444"/>
+      <path d="M382 344 C382 400 500 410 535 444"/>
+      <path d="M600 344 V444"/>
+      <path d="M818 344 C818 400 700 410 665 444"/>
+      <path d="M1036 344 C1036 410 760 410 700 444"/>
     </g>
-    <g fill="#334155">
-      <path d="M310 185 l-12 -8 v16 z"/>
-      <path d="M550 185 l-12 -8 v16 z"/>
-      <path d="M790 185 l-12 -8 v16 z"/>
-      <path d="M680 330 l12 -8 v16 z"/>
+
+    <g transform="translate(450 444)">
+      <rect width="300" height="90" rx="16" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+      <text x="150" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Five-of-five Gate</text>
+      <text x="150" y="62" text-anchor="middle" font-size="13" fill="#334155">5 unique roles · schema valid · terminal</text>
+    </g>
+    <path d="M600 534 V572" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+    <g transform="translate(365 578)">
+      <rect width="470" height="82" rx="18" fill="#4f46e5"/>
+      <text x="235" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Sol · max</text>
+      <text x="235" y="58" text-anchor="middle" font-size="14" fill="#e0e7ff">verify facts → weigh evidence → resolve disagreement → synthesize</text>
     </g>
   </g>
 </svg>
